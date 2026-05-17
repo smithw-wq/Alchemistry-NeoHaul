@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:terbium"
+  },
+  "result1": {
+    "id": "chemlib:arsenic"
+  },
+  "result2": {
+    "id": "chemlib:germanium"
+  }
+}

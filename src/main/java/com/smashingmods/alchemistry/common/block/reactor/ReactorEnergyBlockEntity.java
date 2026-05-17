@@ -1,0 +1,26 @@
+package com.smashingmods.alchemistry.common.block.reactor;
+
+import com.smashingmods.alchemistry.registry.BlockEntityRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+
+public class ReactorEnergyBlockEntity extends BlockEntity {
+
+    @Nullable
+    private AbstractReactorBlockEntity controller;
+
+    public ReactorEnergyBlockEntity(BlockPos pWorldPosition, BlockState pBlockState) {
+        super(BlockEntityRegistry.REACTOR_ENERGY_BLOCK_ENTITY.get(), pWorldPosition, pBlockState);
+    }
+
+    @Nullable
+    public AbstractReactorBlockEntity getController() {
+        return controller;
+    }
+
+    public void setController(@Nullable AbstractReactorBlockEntity pController) {
+        this.controller = pController;
+    }
+}

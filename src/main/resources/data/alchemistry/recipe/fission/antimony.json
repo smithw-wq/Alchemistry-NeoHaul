@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:antimony"
+  },
+  "result1": {
+    "id": "chemlib:iron"
+  },
+  "result2": {
+    "id": "chemlib:manganese"
+  }
+}

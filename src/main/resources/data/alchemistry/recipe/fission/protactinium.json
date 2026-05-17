@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:protactinium"
+  },
+  "result1": {
+    "id": "chemlib:palladium"
+  },
+  "result2": {
+    "id": "chemlib:rhodium"
+  }
+}

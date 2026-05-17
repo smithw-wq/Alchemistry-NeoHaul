@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:lutetium"
+  },
+  "result1": {
+    "id": "chemlib:krypton"
+  },
+  "result2": {
+    "id": "chemlib:bromine"
+  }
+}

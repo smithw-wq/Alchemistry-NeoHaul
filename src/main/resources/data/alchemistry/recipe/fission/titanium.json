@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:titanium"
+  },
+  "result1": {
+    "id": "chemlib:sodium"
+  },
+  "result2": {
+    "id": "chemlib:sodium"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:copper"
+  },
+  "result1": {
+    "id": "chemlib:phosphorus"
+  },
+  "result2": {
+    "id": "chemlib:silicon"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:sulfur"
+  },
+  "result1": {
+    "id": "chemlib:oxygen"
+  },
+  "result2": {
+    "id": "chemlib:oxygen"
+  }
+}

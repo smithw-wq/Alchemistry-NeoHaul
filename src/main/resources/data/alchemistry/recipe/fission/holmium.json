@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:holmium"
+  },
+  "result1": {
+    "id": "chemlib:selenium"
+  },
+  "result2": {
+    "id": "chemlib:arsenic"
+  }
+}

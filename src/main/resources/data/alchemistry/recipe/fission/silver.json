@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:silver"
+  },
+  "result1": {
+    "id": "chemlib:chromium"
+  },
+  "result2": {
+    "id": "chemlib:vanadium"
+  }
+}

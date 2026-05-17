@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:oxygen"
+  },
+  "result1": {
+    "id": "chemlib:beryllium"
+  },
+  "result2": {
+    "id": "chemlib:beryllium"
+  }
+}

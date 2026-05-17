@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:chromium"
+  },
+  "result1": {
+    "id": "chemlib:magnesium"
+  },
+  "result2": {
+    "id": "chemlib:magnesium"
+  }
+}

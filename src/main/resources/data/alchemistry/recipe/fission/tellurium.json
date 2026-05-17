@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:tellurium"
+  },
+  "result1": {
+    "id": "chemlib:iron"
+  },
+  "result2": {
+    "id": "chemlib:iron"
+  }
+}

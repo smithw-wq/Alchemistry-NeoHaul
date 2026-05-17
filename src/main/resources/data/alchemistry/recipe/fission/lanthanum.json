@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:lanthanum"
+  },
+  "result1": {
+    "id": "chemlib:copper"
+  },
+  "result2": {
+    "id": "chemlib:nickel"
+  }
+}

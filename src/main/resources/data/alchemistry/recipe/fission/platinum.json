@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:platinum"
+  },
+  "result1": {
+    "id": "chemlib:yttrium"
+  },
+  "result2": {
+    "id": "chemlib:yttrium"
+  }
+}

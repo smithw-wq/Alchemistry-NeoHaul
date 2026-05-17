@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:tennessine"
+  },
+  "result1": {
+    "id": "chemlib:praseodymium"
+  },
+  "result2": {
+    "id": "chemlib:cerium"
+  }
+}

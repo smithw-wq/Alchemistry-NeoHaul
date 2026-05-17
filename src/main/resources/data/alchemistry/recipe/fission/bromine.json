@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:bromine"
+  },
+  "result1": {
+    "id": "chemlib:argon"
+  },
+  "result2": {
+    "id": "chemlib:chlorine"
+  }
+}

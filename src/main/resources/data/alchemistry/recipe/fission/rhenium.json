@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:rhenium"
+  },
+  "result1": {
+    "id": "chemlib:strontium"
+  },
+  "result2": {
+    "id": "chemlib:rubidium"
+  }
+}

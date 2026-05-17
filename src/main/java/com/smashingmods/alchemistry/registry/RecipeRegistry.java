@@ -1,0 +1,179 @@
+package com.smashingmods.alchemistry.registry;
+
+import com.smashingmods.alchemistry.common.recipe.atomizer.AtomizerRecipe;
+import com.smashingmods.alchemistry.common.recipe.combiner.CombinerRecipe;
+import com.smashingmods.alchemistry.common.recipe.compactor.CompactorRecipe;
+import com.smashingmods.alchemistry.common.recipe.dissolver.DissolverRecipe;
+import com.smashingmods.alchemistry.common.recipe.fission.FissionRecipe;
+import com.smashingmods.alchemistry.common.recipe.fusion.FusionRecipe;
+import com.smashingmods.alchemistry.common.recipe.liquifier.LiquifierRecipe;
+import com.smashingmods.alchemylib.api.recipe.AbstractProcessingRecipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
+import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.*;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+
+import static com.smashingmods.alchemistry.Alchemistry.MODID;
+
+public class RecipeRegistry {
+
+    private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, MODID);
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, MODID);
+
+    public static DeferredHolder<RecipeType<?>, RecipeType<AtomizerRecipe>> ATOMIZER_TYPE = registerRecipeType("atomizer");
+    public static DeferredHolder<RecipeType<?>, RecipeType<CompactorRecipe>> COMPACTOR_TYPE = registerRecipeType("compactor");
+    public static DeferredHolder<RecipeType<?>, RecipeType<CombinerRecipe>> COMBINER_TYPE = registerRecipeType("combiner");
+    public static DeferredHolder<RecipeType<?>, RecipeType<DissolverRecipe>> DISSOLVER_TYPE = registerRecipeType("dissolver");
+    public static DeferredHolder<RecipeType<?>, RecipeType<FissionRecipe>> FISSION_TYPE = registerRecipeType("fission");
+    public static DeferredHolder<RecipeType<?>, RecipeType<FusionRecipe>> FUSION_TYPE = registerRecipeType("fusion");
+    public static DeferredHolder<RecipeType<?>, RecipeType<LiquifierRecipe>> LIQUIFIER_TYPE = registerRecipeType("liquifier");
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AtomizerRecipe>> ATOMIZER_SERIALIZER = SERIALIZERS.register("atomizer", AtomizerRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CompactorRecipe>> COMPACTOR_SERIALIZER = SERIALIZERS.register("compactor", CompactorRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CombinerRecipe>> COMBINER_SERIALIZER = SERIALIZERS.register("combiner", CombinerRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<DissolverRecipe>> DISSOLVER_SERIALIZER = SERIALIZERS.register("dissolver", DissolverRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FissionRecipe>> FISSION_SERIALIZER = SERIALIZERS.register("fission", FissionRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FusionRecipe>> FUSION_SERIALIZER = SERIALIZERS.register("fusion", FusionRecipe.Serializer::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<LiquifierRecipe>> LIQUIFIER_SERIALIZER = SERIALIZERS.register("liquifier", LiquifierRecipe.Serializer::new);
+
+    private static final Map<RecipeType<? extends AbstractProcessingRecipe>, LinkedList<? extends AbstractProcessingRecipe>> recipeTypeMap = new LinkedHashMap<>();
+    private static final Map<String, LinkedList<? extends AbstractProcessingRecipe>> recipeGroupMap = new LinkedHashMap<>();
+
+    private static <T extends AbstractProcessingRecipe> DeferredHolder<RecipeType<?>, RecipeType<T>> registerRecipeType(String pType) {
+        RecipeType<T> type = new RecipeType<>() {
+            @Override
+            public String toString() {
+                return MODID + ":" + pType;
+            }
+        };
+        return RECIPE_TYPES.register(pType, () -> type);
+    }
+
+    public static void postReload(final AddReloadListenerEvent event) {
+        event.addListener(new SimplePreparableReloadListener<Boolean>() {
+            @Override
+            protected Boolean prepare(ResourceManager pResourceManager, ProfilerFiller pProfiler) {
+                return true;
+            }
+
+            @Override
+            protected void apply(Boolean pShouldClear, ResourceManager pResourceManager, ProfilerFiller pProfiler) {
+                if (pShouldClear) {
+                    recipeTypeMap.clear();
+                    recipeGroupMap.clear();
+                }
+            }
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <R extends AbstractProcessingRecipe> LinkedList<R> getRecipesByType(RecipeType<R> pRecipeType, Level pLevel) {
+        if (recipeTypeMap.get(pRecipeType) == null) {
+            LinkedList<R> recipes = pLevel.getRecipeManager().getRecipes().stream()
+                    .filter(holder -> holder.value().getType().equals(pRecipeType))
+                    .map(holder -> (R) holder.value())
+                    .sorted()
+                    .collect(Collectors.toCollection(LinkedList::new));
+            recipeTypeMap.put(pRecipeType, recipes);
+        }
+        return (LinkedList<R>) recipeTypeMap.get(pRecipeType);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <R extends AbstractProcessingRecipe> LinkedList<R> getRecipesByGroup(String pGroup, Level pLevel) {
+        if (recipeGroupMap.get(pGroup) == null) {
+            LinkedList<R> recipes = pLevel.getRecipeManager().getRecipes().stream()
+                .filter(holder -> holder.value().getGroup().equals(pGroup))
+                .map(holder -> (R) holder.value())
+                .sorted()
+                .collect(Collectors.toCollection(LinkedList::new));
+            recipeGroupMap.put(pGroup, recipes);
+        }
+        return (LinkedList<R>) recipeGroupMap.get(pGroup);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <R extends AbstractProcessingRecipe> Optional<R> getRecipeByGroupAndId(String pGroup, ResourceLocation pRecipeId, Level pLevel) {
+        return pLevel.getRecipeManager().byKey(pRecipeId).map(holder -> (R) holder.value());
+    }
+
+    public static LinkedList<AtomizerRecipe> getAtomizerRecipes(Level pLevel) {
+        return getRecipesByType(ATOMIZER_TYPE.get(), pLevel);
+    }
+
+    public static LinkedList<CombinerRecipe> getCombinerRecipes(Level pLevel) {
+        return getRecipesByType(COMBINER_TYPE.get(), pLevel);
+    }
+
+    public static LinkedList<CompactorRecipe> getCompactorRecipes(Level pLevel) {
+        return getRecipesByType(COMPACTOR_TYPE.get(), pLevel);
+    }
+
+    public static LinkedList<DissolverRecipe> getDissolverRecipes(Level pLevel) {
+        return getRecipesByType(DISSOLVER_TYPE.get(), pLevel);
+    }
+
+    public static LinkedList<FissionRecipe> getFissionRecipes(Level pLevel) {
+        return getRecipesByType(FISSION_TYPE.get(), pLevel);
+    }
+
+    public static LinkedList<FusionRecipe> getFusionRecipes(Level pLevel) {
+        return getRecipesByType(FUSION_TYPE.get(), pLevel);
+    }
+
+    public static LinkedList<LiquifierRecipe> getLiquifierRecipes(Level pLevel) {
+        return getRecipesByType(LIQUIFIER_TYPE.get(), pLevel);
+    }
+
+    public static Optional<AtomizerRecipe> getAtomizerRecipe(Predicate<AtomizerRecipe> pPredicate, Level pLevel) {
+        return getAtomizerRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static Optional<CombinerRecipe> getCombinerRecipe(Predicate<CombinerRecipe> pPredicate, Level pLevel) {
+        return getCombinerRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static Optional<CompactorRecipe> getCompactorRecipe(Predicate<CompactorRecipe> pPredicate, Level pLevel) {
+        return getCompactorRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static Optional<DissolverRecipe> getDissolverRecipe(Predicate<DissolverRecipe> pPredicate, Level pLevel) {
+        return getDissolverRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static Optional<FissionRecipe> getFissionRecipe(Predicate<FissionRecipe> pPredicate, Level pLevel) {
+        return getFissionRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static Optional<FusionRecipe> getFusionRecipe(Predicate<FusionRecipe> pPredicate, Level pLevel) {
+        return getFusionRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static Optional<LiquifierRecipe> getLiquifierRecipe(Predicate<LiquifierRecipe> pPredicate, Level pLevel) {
+        return getLiquifierRecipes(pLevel).stream().filter(pPredicate).findFirst();
+    }
+
+    public static void register(IEventBus eventBus) {
+        RECIPE_TYPES.register(eventBus);
+        SERIALIZERS.register(eventBus);
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:thorium"
+  },
+  "result1": {
+    "id": "chemlib:rhodium"
+  },
+  "result2": {
+    "id": "chemlib:rhodium"
+  }
+}

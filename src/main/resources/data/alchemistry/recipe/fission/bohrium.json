@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:bohrium"
+  },
+  "result1": {
+    "id": "chemlib:xenon"
+  },
+  "result2": {
+    "id": "chemlib:iodine"
+  }
+}

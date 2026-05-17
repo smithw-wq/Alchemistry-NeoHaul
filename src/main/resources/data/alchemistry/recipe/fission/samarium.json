@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:samarium"
+  },
+  "result1": {
+    "id": "chemlib:gallium"
+  },
+  "result2": {
+    "id": "chemlib:gallium"
+  }
+}

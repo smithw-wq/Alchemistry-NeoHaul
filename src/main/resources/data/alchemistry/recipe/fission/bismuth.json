@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:bismuth"
+  },
+  "result1": {
+    "id": "chemlib:molybdenum"
+  },
+  "result2": {
+    "id": "chemlib:niobium"
+  }
+}

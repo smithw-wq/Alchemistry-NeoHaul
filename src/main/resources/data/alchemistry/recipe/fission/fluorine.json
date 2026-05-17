@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:fluorine"
+  },
+  "result1": {
+    "id": "chemlib:boron"
+  },
+  "result2": {
+    "id": "chemlib:beryllium"
+  }
+}

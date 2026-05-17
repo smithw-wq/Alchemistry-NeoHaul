@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:selenium"
+  },
+  "result1": {
+    "id": "chemlib:chlorine"
+  },
+  "result2": {
+    "id": "chemlib:chlorine"
+  }
+}

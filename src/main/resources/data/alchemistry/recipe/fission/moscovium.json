@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:moscovium"
+  },
+  "result1": {
+    "id": "chemlib:cerium"
+  },
+  "result2": {
+    "id": "chemlib:lanthanum"
+  }
+}

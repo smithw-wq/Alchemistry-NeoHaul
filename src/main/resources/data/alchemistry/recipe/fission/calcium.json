@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:calcium"
+  },
+  "result1": {
+    "id": "chemlib:neon"
+  },
+  "result2": {
+    "id": "chemlib:neon"
+  }
+}

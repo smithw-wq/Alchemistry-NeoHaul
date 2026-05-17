@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:gallium"
+  },
+  "result1": {
+    "id": "chemlib:sulfur"
+  },
+  "result2": {
+    "id": "chemlib:phosphorus"
+  }
+}

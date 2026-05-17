@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:indium"
+  },
+  "result1": {
+    "id": "chemlib:manganese"
+  },
+  "result2": {
+    "id": "chemlib:chromium"
+  }
+}

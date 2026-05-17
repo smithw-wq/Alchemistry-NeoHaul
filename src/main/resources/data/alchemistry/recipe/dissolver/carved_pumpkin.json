@@ -1,0 +1,28 @@
+{
+  "type": "alchemistry:dissolver",
+  "group": "alchemistry:dissolver",
+  "input": {
+    "count": 1,
+    "ingredient": {
+      "item": "minecraft:carved_pumpkin"
+    }
+  },
+  "result": {
+    "groups": [
+      {
+        "probability": 50,
+        "results": [
+          {
+            "id": "chemlib:cucurbitacin"
+          }
+        ]
+      },
+      {
+        "probability": 50,
+        "results": []
+      }
+    ],
+    "rolls": 1,
+    "weighted": false
+  }
+}

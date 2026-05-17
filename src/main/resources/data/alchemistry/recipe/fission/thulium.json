@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:thulium"
+  },
+  "result1": {
+    "id": "chemlib:bromine"
+  },
+  "result2": {
+    "id": "chemlib:selenium"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:strontium"
+  },
+  "result1": {
+    "id": "chemlib:potassium"
+  },
+  "result2": {
+    "id": "chemlib:potassium"
+  }
+}

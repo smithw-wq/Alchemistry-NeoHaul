@@ -1,0 +1,56 @@
+package com.smashingmods.alchemistry;
+
+import com.smashingmods.alchemistry.common.block.atomizer.AtomizerScreen;
+import com.smashingmods.alchemistry.common.block.combiner.CombinerScreen;
+import com.smashingmods.alchemistry.common.block.compactor.CompactorScreen;
+import com.smashingmods.alchemistry.common.block.dissolver.DissolverScreen;
+import com.smashingmods.alchemistry.common.block.fission.FissionControllerScreen;
+import com.smashingmods.alchemistry.common.block.fusion.FusionControllerScreen;
+import com.smashingmods.alchemistry.common.block.liquifier.LiquifierScreen;
+import com.smashingmods.alchemistry.common.network.PacketHandler;
+import com.smashingmods.alchemistry.registry.MenuRegistry;
+import com.smashingmods.alchemistry.registry.RecipeRegistry;
+import com.smashingmods.alchemistry.registry.Registry;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+@Mod(Alchemistry.MODID)
+public class Alchemistry {
+
+    @SuppressWarnings("unused")
+    public static final Logger LOGGER = LogManager.getLogger();
+    public static final String MODID = "alchemistry";
+    public static final PacketHandler PACKET_HANDLER = new PacketHandler();
+
+    public Alchemistry(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(this::registerMenuScreens);
+        modEventBus.addListener(PACKET_HANDLER::register);
+        
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
+        
+        Registry.register(modEventBus);
+
+        // Make sure that `/reload` and world loading wipe the machine recipe cache.
+        NeoForge.EVENT_BUS.addListener(RecipeRegistry::postReload);
+    }
+
+    public void registerMenuScreens(final RegisterMenuScreensEvent event) {
+        event.register(MenuRegistry.ATOMIZER_MENU.get(), AtomizerScreen::new);
+        event.register(MenuRegistry.COMPACTOR_MENU.get(), CompactorScreen::new);
+        event.register(MenuRegistry.COMBINER_MENU.get(), CombinerScreen::new);
+        event.register(MenuRegistry.DISSOLVER_MENU.get(), DissolverScreen::new);
+        event.register(MenuRegistry.LIQUIFIER_MENU.get(), LiquifierScreen::new);
+        event.register(MenuRegistry.FISSION_CONTROLLER_MENU.get(), FissionControllerScreen::new);
+        event.register(MenuRegistry.FUSION_CONTROLLER_MENU.get(), FusionControllerScreen::new);
+    }
+
+    public static PacketHandler getPacketHandler() {
+        return PACKET_HANDLER;
+    }
+}

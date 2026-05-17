@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:nobelium"
+  },
+  "result1": {
+    "id": "chemlib:antimony"
+  },
+  "result2": {
+    "id": "chemlib:antimony"
+  }
+}

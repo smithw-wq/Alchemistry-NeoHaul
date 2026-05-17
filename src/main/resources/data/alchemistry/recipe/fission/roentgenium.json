@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:roentgenium"
+  },
+  "result1": {
+    "id": "chemlib:barium"
+  },
+  "result2": {
+    "id": "chemlib:cesium"
+  }
+}

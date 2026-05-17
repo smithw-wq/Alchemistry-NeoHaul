@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:niobium"
+  },
+  "result1": {
+    "id": "chemlib:scandium"
+  },
+  "result2": {
+    "id": "chemlib:calcium"
+  }
+}

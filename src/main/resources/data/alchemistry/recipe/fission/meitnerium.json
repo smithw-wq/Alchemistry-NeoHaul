@@ -1,0 +1,13 @@
+{
+  "type": "alchemistry:fission",
+  "group": "fission",
+  "input": {
+    "id": "chemlib:meitnerium"
+  },
+  "result1": {
+    "id": "chemlib:cesium"
+  },
+  "result2": {
+    "id": "chemlib:xenon"
+  }
+}
